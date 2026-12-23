@@ -20,6 +20,8 @@ cask "browser-recall" do
 
   app "Browser Recall.app"
 
+  uninstall quit: "app.browser-recall.desktop"
+
   zap trash: [
     "~/Library/Application Support/app.browser-recall.desktop",
     "~/Library/Caches/app.browser-recall.desktop",

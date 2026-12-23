@@ -1,20 +1,36 @@
 # Tabokie Tap
 
-## How do I install packages?
+Homebrew tap for [Browser Recall](https://github.com/tabokie/browser-recall).
 
-`brew install tabokie/tap/<package>`
+## Install
 
-You can also run `brew tap tabokie/tap` and then install by name.
-If a formula and a cask share a name, use `brew install --cask` to select the cask.
+```sh
+brew install --cask tabokie/tap/browser-recall
+```
 
-Or, in a `brew bundle` `Brewfile`:
+The cask installs the signed and notarized macOS app for Apple Silicon and Intel
+Macs. Browser Recall updates itself, so `brew upgrade` is optional.
+
+In a `Brewfile`:
 
 ```ruby
 tap "tabokie/tap"
-brew "<formula>"
-cask "<cask>"
+cask "browser-recall"
 ```
 
-## Documentation
+Browser extensions are installed separately; see the
+[Browser Recall releases](https://github.com/tabokie/browser-recall/releases/latest).
 
-`brew help`, `man brew` or check [Homebrew's documentation](https://docs.brew.sh).
+## Uninstall
+
+```sh
+brew uninstall --cask browser-recall
+```
+
+Add `--zap` to also remove Browser Recall's preferences, caches, and logs. Your
+collection folder is never removed.
+
+## Maintenance
+
+The Release workflow in `tabokie/browser-recall` updates `Casks/browser-recall.rb`
+after each stable release. Do not edit the version or checksums by hand.
